@@ -67,7 +67,9 @@ checks, so close and reopen it before merging.
 
 The rules in `rules.go` must keep matching every published year;
 `TestRulesMatchPublished` checks this. When GOV.UK announces a one-off
-holiday, add its date to `publishedOnly` in `rules_test.go`.
+holiday, the scheduled workflow fails on this test: add the holiday to
+`oneOffs` in `rules.go`, so that it is kept when GOV.UK later drops that year
+from its list.
 
 ## Pull requests
 

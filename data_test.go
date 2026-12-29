@@ -69,8 +69,10 @@ func TestLoadErrors(t *testing.T) {
 }
 
 func TestEmbedded(t *testing.T) {
+	// GOV.UK adds a year at the end of its list and drops old ones from the
+	// start, so only the end is checked.
 	first, last := Embedded().Years()
-	if first > 2019 || last < 2028 {
+	if last < 2029 {
 		t.Errorf("embedded data covers %d to %d", first, last)
 	}
 }

@@ -22,7 +22,8 @@
 // from the standing rules: Easter, the fixed-date and Monday holidays of each
 // division, and the substitute weekdays used when a holiday falls at a
 // weekend. One-off holidays, such as those for coronations and jubilees,
-// cannot be predicted and appear only once GOV.UK publishes them.
+// cannot be predicted and appear only once GOV.UK publishes them; past ones
+// are kept when GOV.UK drops their year from its list.
 // [Holiday.Source] and [Calendar.Source] say which applies.
 //
 // Dates are plain calendar dates with no time zone; see [Date].

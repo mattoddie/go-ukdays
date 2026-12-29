@@ -69,8 +69,8 @@ division:
 
 | Years              | Source                                                   |
 | ------------------ | -------------------------------------------------------- |
-| In GOV.UK's list   | The published list (currently 2019 to 2028)              |
-| 2007 onwards       | The standing rules, plus known one-offs from 2011 and 2012 |
+| In GOV.UK's list   | The published list (currently 2021 to 2029)              |
+| 2007 onwards       | The standing rules, plus one-offs known at release       |
 | Before 2007        | None: every weekday is a working day                     |
 
 The rules can't predict one-off holidays such as a coronation; those appear

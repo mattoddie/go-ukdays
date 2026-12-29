@@ -5,42 +5,19 @@ import (
 	"time"
 )
 
-// publishedOnly lists dates in GOV.UK's data that the rules can't produce:
-// one-off holidays, and regular holidays moved to make room for them.
-var publishedOnly = map[Division][]string{
-	EnglandAndWales: {"2020-05-08", "2022-06-02", "2022-06-03", "2022-09-19", "2023-05-08"},
-	Scotland:        {"2020-05-08", "2022-06-02", "2022-06-03", "2022-09-19", "2023-05-08", "2026-06-15"},
-	NorthernIreland: {"2020-05-08", "2022-06-02", "2022-06-03", "2022-09-19", "2023-05-08"},
-}
-
-// rulesOnly lists the regular dates those moves replaced.
-var rulesOnly = []string{"2020-05-04", "2022-05-30"}
-
 // TestRulesMatchPublished checks the rules against every year GOV.UK
-// publishes. Apart from the one-offs above, the dates, titles and
-// substitute-day notes must match exactly.
+// publishes. The dates, titles and substitute-day notes must match exactly;
+// a newly announced one-off fails here until it is added to oneOffs.
 func TestRulesMatchPublished(t *testing.T) {
 	data := Embedded()
 	for _, div := range Divisions() {
-		skipPublished := set(publishedOnly[div])
-		skipRules := set(rulesOnly)
-
 		published := map[Date]Holiday{}
 		for _, h := range data.divisions[div] {
-			if !skipPublished[h.Date.String()] {
-				published[h.Date] = h
-			}
+			published[h.Date] = h
 		}
 		first, last := data.Years()
-		if first > 2019 || last < 2028 {
-			t.Fatalf("embedded data covers %d to %d; expected at least 2019 to 2028", first, last)
-		}
-
 		for year := first; year <= last; year++ {
 			for _, h := range calculated(div, year) {
-				if skipRules[h.Date.String()] {
-					continue
-				}
 				p, ok := published[h.Date]
 				if !ok {
 					t.Errorf("%s %s: rules give %q, GOV.UK has no holiday", div, h.Date, h.Title)
@@ -58,7 +35,9 @@ func TestRulesMatchPublished(t *testing.T) {
 	}
 }
 
-func TestCalculatedBeforeGOVUKData(t *testing.T) {
+// TestCalculatedPastYears checks years that GOV.UK's list doesn't cover, or
+// will drop as it moves on.
+func TestCalculatedPastYears(t *testing.T) {
 	tests := []struct {
 		div   Division
 		year  int
@@ -81,6 +60,24 @@ func TestCalculatedBeforeGOVUKData(t *testing.T) {
 		{NorthernIreland, 2017, []string{
 			"2017-01-02", "2017-03-17", "2017-04-14", "2017-04-17", "2017-05-01",
 			"2017-05-29", "2017-07-12", "2017-08-28", "2017-12-25", "2017-12-26",
+		}},
+		{Scotland, 2019, []string{
+			"2019-01-01", "2019-01-02", "2019-04-19", "2019-05-06", "2019-05-27",
+			"2019-08-05", "2019-12-02", "2019-12-25", "2019-12-26",
+		}},
+		// The early May bank holiday moved to 8 May for VE Day.
+		{EnglandAndWales, 2020, []string{
+			"2020-01-01", "2020-04-10", "2020-04-13", "2020-05-08", "2020-05-25",
+			"2020-08-31", "2020-12-25", "2020-12-28",
+		}},
+		{NorthernIreland, 2020, []string{
+			"2020-01-01", "2020-03-17", "2020-04-10", "2020-04-13", "2020-05-08",
+			"2020-05-25", "2020-07-13", "2020-08-31", "2020-12-25", "2020-12-28",
+		}},
+		// The Platinum Jubilee and the Queen's funeral.
+		{EnglandAndWales, 2022, []string{
+			"2022-01-03", "2022-04-15", "2022-04-18", "2022-05-02", "2022-06-02",
+			"2022-06-03", "2022-08-29", "2022-09-19", "2022-12-26", "2022-12-27",
 		}},
 	}
 	for _, tt := range tests {
@@ -151,14 +148,6 @@ func TestMondayHelpers(t *testing.T) {
 	if got := lastMonday(2027, time.August).String(); got != "2027-08-30" {
 		t.Errorf("last Monday of August 2027 = %s", got)
 	}
-}
-
-func set(ss []string) map[string]bool {
-	m := make(map[string]bool, len(ss))
-	for _, s := range ss {
-		m[s] = true
-	}
-	return m
 }
 
 func dates(hs []Holiday) []string {
