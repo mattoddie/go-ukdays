@@ -80,7 +80,7 @@ holiday, add its date to `publishedOnly` in `rules_test.go`.
 - Use [Conventional Commits](#commit-messages) for commit messages and the
   pull request title.
 
-CI runs the tests on Linux, macOS and Windows, along with linting, fuzzing,
+CI runs the tests on Linux and Windows, along with linting, fuzzing,
 govulncheck and CodeQL. All checks must pass before merging.
 
 ### Commit messages
