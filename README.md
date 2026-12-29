@@ -3,6 +3,7 @@
 [![Test](https://github.com/mattoddie/go-ukdays/actions/workflows/test.yaml/badge.svg)](https://github.com/mattoddie/go-ukdays/actions/workflows/test.yaml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/mattoddie/go-ukdays.svg)](https://pkg.go.dev/github.com/mattoddie/go-ukdays)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mattoddie/go-ukdays/badge)](https://scorecard.dev/viewer/?uri=github.com/mattoddie/go-ukdays)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18999/badge)](https://www.bestpractices.dev/projects/18999)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 UK bank holidays and working days for Go, with a command-line tool. It
