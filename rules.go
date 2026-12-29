@@ -28,15 +28,17 @@ const (
 )
 
 // oneOff is a holiday that the standing rules don't produce: an extra day,
-// or a regular holiday moved to another date. These cover the years between
-// MinYear and the start of GOV.UK's published list, and apply to the whole
-// UK. Later ones come from the published list.
+// or a regular holiday moved to another date.
 type oneOff struct {
 	date  Date
 	title string
-	moves string // title of the regular holiday this replaces, if any
+	moves string   // title of the regular holiday this replaces, if any
+	only  Division // the division it applies to, or empty for the whole UK
 }
 
+// oneOffs lists every one-off since MinYear, including those in GOV.UK's
+// published list. GOV.UK drops old years from its list, and the rules then
+// have to give the right dates for them.
 var oneOffs = map[int][]oneOff{
 	2011: {
 		{date: Date{2011, time.April, 29}, title: "Bank holiday for the wedding of Prince William and Catherine Middleton"},
@@ -44,6 +46,20 @@ var oneOffs = map[int][]oneOff{
 	2012: {
 		{date: Date{2012, time.June, 4}, title: titleSpring, moves: titleSpring},
 		{date: Date{2012, time.June, 5}, title: "Queen’s Diamond Jubilee bank holiday"},
+	},
+	2020: {
+		{date: Date{2020, time.May, 8}, title: "Early May bank holiday (VE day)", moves: titleEarlyMay},
+	},
+	2022: {
+		{date: Date{2022, time.June, 2}, title: titleSpring, moves: titleSpring},
+		{date: Date{2022, time.June, 3}, title: "Platinum Jubilee bank holiday"},
+		{date: Date{2022, time.September, 19}, title: "Bank Holiday for the State Funeral of Queen Elizabeth II"},
+	},
+	2023: {
+		{date: Date{2023, time.May, 8}, title: "Bank holiday for the coronation of King Charles III"},
+	},
+	2026: {
+		{date: Date{2026, time.June, 15}, title: "World Cup bank holiday", only: Scotland},
 	},
 }
 
@@ -121,6 +137,9 @@ func calculated(div Division, year int) []Holiday {
 	}
 
 	for _, o := range oneOffs[year] {
+		if o.only != "" && o.only != div {
+			continue
+		}
 		if o.moves != "" {
 			hs = slices.DeleteFunc(hs, func(h Holiday) bool { return h.Title == o.moves })
 		}

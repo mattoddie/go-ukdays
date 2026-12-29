@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The built-in copy of GOV.UK's bank holidays now covers 2021 to 2029. GOV.UK
+  has dropped 2019 and 2020 from its list, so those years now come from the
+  rules, with the same dates and `SourceRules` as their source.
+
+### Fixed
+
+- One-off holidays since 2020, such as the VE Day bank holiday on 8 May 2020,
+  are now built in, so they are right even when GOV.UK's list no longer
+  covers their year. `Fetch` and `ukdays -live` gave 4 May 2020 instead.
+
 ## [0.1.0] - 2026-10-12
 
 ### Added
