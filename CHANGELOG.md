@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-29
+
 ### Changed
 
 - The built-in copy of GOV.UK's bank holidays now covers 2021 to 2029. GOV.UK
@@ -33,5 +35,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Date`, a calendar date type with JSON support.
 - The `ukdays` command-line tool.
 
-[Unreleased]: https://github.com/mattoddie/go-ukdays/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/mattoddie/go-ukdays/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/mattoddie/go-ukdays/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/mattoddie/go-ukdays/releases/tag/v0.1.0
